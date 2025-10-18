@@ -1,0 +1,19 @@
+<!-- templates/result.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Prediction Result</h1>
+    <div class="result">
+      <p><strong>Percentage:</strong> {{ percentage }}%</p>
+      <p><strong>Result:</strong> {{ result }}</p>
+    </div>
+    <a href="{{ url_for('form') }}" class="btn">Back to Form</a>
+  </div>
+</body>
+</html>

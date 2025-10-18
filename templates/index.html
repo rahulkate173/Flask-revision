@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Percentage Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <h1>Percentage Predictor</h1>
+    <form action="/predict" method="post">
+      <label for="Science">Subject 1:</label>
+      <input type="number" id="sub1" name="science" min="0" max="100" required />
+
+      <label for="Maths">Subject 2:</label>
+      <input type="number" id="sub2" name="maths" min="0" max="100" required />
+
+      <label for="English">Subject 3:</label>
+      <input type="number" id="sub3" name="english" min="0" max="100" required />
+
+      <label for="Hindi">Subject 4:</label>
+      <input type="number" id="sub4" name="hindi" min="0" max="100" required />
+
+      <label for="Marathi">Subject 5:</label>
+      <input type="number" id="sub5" name="marathi" min="0" max="100" required />
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Proper location for JS -->
+  <script src="{{ url_for('static', filename='scripts/scripts.js') }}"></script>
+</body>
+</html>
