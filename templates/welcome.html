@@ -3,14 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Welcome</title>
-  <link rel="stylesheet" href="static/style/welcome_style.css" />
+  <title>Student Grade Calculator - Home</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style/welcome_style.css') }}" />
+  
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
 </head>
-<body>
-  <div class="welcome-container">
-    <h1>Welcome to the Percentage Predictor</h1>
-    <p>This application helps you calculate your percentage and predict whether you passed or failed based on your marks.</p>
-    <a href="{{ url_for('form') }}">Get Started</a>
+<body class="bg-gradient-to-br from-purple-600 via-blue-600 to-indigo-700 min-h-screen">
+  
+  <!-- Dark Mode Toggle -->
+  <button id="darkModeToggle" class="fixed top-6 right-6 z-50 bg-white dark:bg-gray-800 text-gray-800 dark:text-white p-3 rounded-full shadow-lg hover:scale-110 transition-transform duration-300">
+    <i class="fas fa-moon dark:hidden"></i>
+    <i class="fas fa-sun hidden dark:inline"></i>
+  </button>
+
+  <!-- Animated Background Particles -->
+  <div class="particles-container">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
   </div>
+
+  <!-- Main Content -->
+  <div class="flex items-center justify-center min-h-screen px-4 py-8">
+    <div class="welcome-card max-w-4xl w-full bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden transform hover:scale-105 transition-all duration-500">
+      
+      <!-- Header Section -->
+      <div class="bg-gradient-to-r from-purple-500 to-indigo-600 p-8 text-white text-center">
+        <div class="animate-bounce-slow mb-4">
+          <i class="fas fa-graduation-cap text-6xl"></i>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-2 animate-fade-in">Student Grade Calculator</h1>
+        <p class="text-lg md:text-xl opacity-90">Smart. Simple. Accurate.</p>
+      </div>
+
+      <!-- Features Section -->
+      <div class="p-8 md:p-12">
+        <p class="text-center text-gray-700 dark:text-gray-300 text-lg mb-8">
+          Calculate your grades instantly with our intelligent grading system. Track your progress and achieve your academic goals!
+        </p>
+
+        <!-- Feature Cards -->
+        <div class="grid md:grid-cols-3 gap-6 mb-10">
+          <div class="feature-card bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900 dark:to-purple-800 p-6 rounded-xl text-center transform hover:-translate-y-2 transition-all duration-300">
+            <i class="fas fa-calculator text-4xl text-purple-600 dark:text-purple-300 mb-3"></i>
+            <h3 class="font-semibold text-gray-800 dark:text-white mb-2">Instant Calculation</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300">Get real-time percentage and grade results</p>
+          </div>
+          
+          <div class="feature-card bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900 dark:to-blue-800 p-6 rounded-xl text-center transform hover:-translate-y-2 transition-all duration-300">
+            <i class="fas fa-chart-line text-4xl text-blue-600 dark:text-blue-300 mb-3"></i>
+            <h3 class="font-semibold text-gray-800 dark:text-white mb-2">Visual Analytics</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300">See your performance with charts</p>
+          </div>
+          
+          <div class="feature-card bg-gradient-to-br from-indigo-100 to-indigo-200 dark:from-indigo-900 dark:to-indigo-800 p-6 rounded-xl text-center transform hover:-translate-y-2 transition-all duration-300">
+            <i class="fas fa-history text-4xl text-indigo-600 dark:text-indigo-300 mb-3"></i>
+            <h3 class="font-semibold text-gray-800 dark:text-white mb-2">Track History</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-300">Keep records of all calculations</p>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a href="{{ url_for('form') }}" 
+             class="btn-primary w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 text-center">
+            <i class="fas fa-rocket mr-2"></i>
+            Get Started
+          </a>
+          
+          <a href="{{ url_for('history') }}" 
+             class="btn-secondary w-full sm:w-auto px-8 py-4 bg-white dark:bg-gray-700 text-purple-600 dark:text-purple-300 border-2 border-purple-600 dark:border-purple-400 rounded-full font-semibold text-lg hover:bg-purple-50 dark:hover:bg-gray-600 transform hover:scale-105 transition-all duration-300 text-center">
+            <i class="fas fa-history mr-2"></i>
+            View History
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="bg-gray-50 dark:bg-gray-900 p-4 text-center text-gray-600 dark:text-gray-400 text-sm">
+        <p>© 2025 Student Grade Calculator | Built with ❤️</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dark Mode Toggle
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const html = document.documentElement;
+
+    // Check for saved theme preference
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+      html.classList.add('dark');
+    }
+
+    darkModeToggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const theme = html.classList.contains('dark') ? 'dark' : 'light';
+      localStorage.setItem('theme', theme);
+    });
+
+    // Animate elements on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-in-up');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.feature-card').forEach(card => {
+      observer.observe(card);
+    });
+  </script>
 </body>
 </html>
