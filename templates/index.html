@@ -3,33 +3,190 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Percentage Predictor</title>
+  <title>Grade Calculator - Enter Marks</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}" />
+  
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
 </head>
-<body>
-  <div class="container">
-    <h1>Percentage Predictor</h1>
-    <form action="/predict" method="post">
-      <label for="Science">Subject 1:</label>
-      <input type="number" id="sub1" name="science" min="0" max="100" required />
+<body class="bg-gradient-to-br from-purple-600 via-blue-600 to-indigo-700 min-h-screen">
+  
+  <!-- Navigation -->
+  <nav class="bg-white dark:bg-gray-800 shadow-lg">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="{{ url_for('home') }}" class="flex items-center text-xl font-bold text-purple-600 dark:text-purple-400">
+        <i class="fas fa-graduation-cap mr-2"></i>
+        Grade Calculator
+      </a>
+      <div class="flex items-center gap-4">
+        <a href="{{ url_for('history') }}" class="text-gray-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
+          <i class="fas fa-history mr-1"></i>
+          History
+        </a>
+        <button id="darkModeToggle" class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white p-2 rounded-lg hover:scale-110 transition-transform">
+          <i class="fas fa-moon dark:hidden"></i>
+          <i class="fas fa-sun hidden dark:inline"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
 
-      <label for="Maths">Subject 2:</label>
-      <input type="number" id="sub2" name="maths" min="0" max="100" required />
+  <!-- Main Content -->
+  <div class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- Header Card -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 mb-6 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-2">
+          <i class="fas fa-chart-bar text-purple-600"></i>
+          Enter Your Marks
+        </h1>
+        <p class="text-gray-600 dark:text-gray-400">Calculate your percentage and grade instantly</p>
+      </div>
 
-      <label for="English">Subject 3:</label>
-      <input type="number" id="sub3" name="english" min="0" max="100" required />
+      <div class="grid lg:grid-cols-3 gap-6">
+        
+        <!-- Form Section -->
+        <div class="lg:col-span-2">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 md:p-8">
+            <form id="gradeForm" action="/predict" method="post">
+              
+              <!-- Subject Inputs -->
+              <div class="space-y-5">
+                
+                <!-- Science -->
+                <div class="subject-input-group">
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    <i class="fas fa-flask text-purple-600 mr-2"></i>
+                    Science
+                  </label>
+                  <div class="relative">
+                    <input type="number" name="science" class="subject-input w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:border-purple-600 dark:focus:border-purple-400 focus:outline-none bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-white transition-all" 
+                           min="0" max="100" required placeholder="Enter marks (0-100)">
+                    <span class="absolute right-4 top-3 text-gray-400">/100</span>
+                  </div>
+                </div>
 
-      <label for="Hindi">Subject 4:</label>
-      <input type="number" id="sub4" name="hindi" min="0" max="100" required />
+                <!-- Maths -->
+                <div class="subject-input-group">
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    <i class="fas fa-calculator text-blue-600 mr-2"></i>
+                    Mathematics
+                  </label>
+                  <div class="relative">
+                    <input type="number" name="maths" class="subject-input w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:border-purple-600 dark:focus:border-purple-400 focus:outline-none bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-white transition-all" 
+                           min="0" max="100" required placeholder="Enter marks (0-100)">
+                    <span class="absolute right-4 top-3 text-gray-400">/100</span>
+                  </div>
+                </div>
 
-      <label for="Marathi">Subject 5:</label>
-      <input type="number" id="sub5" name="marathi" min="0" max="100" required />
+                <!-- English -->
+                <div class="subject-input-group">
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    <i class="fas fa-book text-green-600 mr-2"></i>
+                    English
+                  </label>
+                  <div class="relative">
+                    <input type="number" name="english" class="subject-input w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:border-purple-600 dark:focus:border-purple-400 focus:outline-none bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-white transition-all" 
+                           min="0" max="100" required placeholder="Enter marks (0-100)">
+                    <span class="absolute right-4 top-3 text-gray-400">/100</span>
+                  </div>
+                </div>
 
-      <button type="submit">Submit</button>
-    </form>
+                <!-- Hindi -->
+                <div class="subject-input-group">
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    <i class="fas fa-language text-orange-600 mr-2"></i>
+                    Hindi
+                  </label>
+                  <div class="relative">
+                    <input type="number" name="hindi" class="subject-input w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:border-purple-600 dark:focus:border-purple-400 focus:outline-none bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-white transition-all" 
+                           min="0" max="100" required placeholder="Enter marks (0-100)">
+                    <span class="absolute right-4 top-3 text-gray-400">/100</span>
+                  </div>
+                </div>
+
+                <!-- Marathi -->
+                <div class="subject-input-group">
+                  <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                    <i class="fas fa-globe text-red-600 mr-2"></i>
+                    Marathi
+                  </label>
+                  <div class="relative">
+                    <input type="number" name="marathi" class="subject-input w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-xl focus:border-purple-600 dark:focus:border-purple-400 focus:outline-none bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-white transition-all" 
+                           min="0" max="100" required placeholder="Enter marks (0-100)">
+                    <span class="absolute right-4 top-3 text-gray-400">/100</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                <button type="submit" class="flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+                  <i class="fas fa-calculator mr-2"></i>
+                  Calculate Grade
+                </button>
+                <button type="reset" class="flex-1 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white py-4 rounded-xl font-semibold text-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-all duration-300">
+                  <i class="fas fa-redo mr-2"></i>
+                  Reset
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Live Preview Section -->
+        <div class="lg:col-span-1">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 sticky top-4">
+            <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-4 flex items-center">
+              <i class="fas fa-eye text-purple-600 mr-2"></i>
+              Live Preview
+            </h3>
+            
+            <div id="livePreview" class="space-y-4">
+              <div class="bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900 dark:to-purple-800 p-4 rounded-xl">
+                <p class="text-sm text-gray-600 dark:text-gray-300 mb-1">Average Percentage</p>
+                <p class="text-3xl font-bold text-purple-600 dark:text-purple-300" id="livePercentage">0%</p>
+              </div>
+              
+              <div class="bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900 dark:to-blue-800 p-4 rounded-xl">
+                <p class="text-sm text-gray-600 dark:text-gray-300 mb-1">Grade</p>
+                <p class="text-3xl font-bold text-blue-600 dark:text-blue-300" id="liveGrade">-</p>
+              </div>
+              
+              <div class="bg-gradient-to-br from-green-100 to-green-200 dark:from-green-900 dark:to-green-800 p-4 rounded-xl">
+                <p class="text-sm text-gray-600 dark:text-gray-300 mb-1">Status</p>
+                <p class="text-2xl font-bold text-green-600 dark:text-green-300" id="liveStatus">-</p>
+              </div>
+              
+              <!-- Progress Bar -->
+              <div class="mt-4">
+                <div class="bg-gray-200 dark:bg-gray-700 rounded-full h-4 overflow-hidden">
+                  <div id="progressBar" class="bg-gradient-to-r from-purple-600 to-indigo-600 h-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- Proper location for JS -->
+  <!-- Custom JS -->
   <script src="{{ url_for('static', filename='scripts/scripts.js') }}"></script>
 </body>
 </html>
